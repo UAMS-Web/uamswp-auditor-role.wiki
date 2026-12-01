@@ -1,4 +1,4 @@
-Written against v0.3.0.
+Written against v0.4.0.
 
 An Auditor account has no end date unless one is set, so ending an auditor's access is a deliberate step. The order matters: the account is locked first so it can do nothing while the rest happens, and its log rows are exported before the account is removed, because the export looks the account up by login. Every command and its check are in [Offboarding an auditor in `docs/OPERATIONS.md`](https://github.com/UAMS-Web/uamswp-auditor-role/blob/main/docs/OPERATIONS.md#offboarding-an-auditor).
 
@@ -22,7 +22,7 @@ Commands are WP-CLI, run from the WordPress root. Replace `<login>` with the aud
     wp auditor log export --auditor=<login> --all-sites --file=auditor-log-<login>.csv
     ```
 
-    Leave out `--all-sites` on a single site. Use `--auditor`, never `--user` (see [Troubleshooting](Troubleshooting#an-export-for-one-auditor-holds-every-auditors-rows)). Store the file with the audit's records.
+    Or, on a network, enter the login under **Auditor login** on **Network Admin > Settings > Auditor** and select **Export as CSV**. Leave out `--all-sites` on a single site. Use `--auditor`, never `--user` (see [Troubleshooting](Troubleshooting#an-export-for-one-auditor-holds-every-auditors-rows)). Store the file with the audit's records.
 
 5.  **Remove the account:** `wp user delete <login> --yes` on a single site, or `wp user delete <login> --network --yes` across a network. To keep the account and end only its audit access, run `wp user remove-role <login> auditor` on each site instead.
 
